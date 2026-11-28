@@ -39,7 +39,7 @@ buildGoModule rec {
   src = lib.cleanSource ./..;
 
   # 初回ビルド時にハッシュ不一致エラーで正しい値が表示されるので差し替える
-  vendorHash = lib.fakeHash;
+  vendorHash = "sha256-0o2AMK1O4cxUyGE1tNssb2UnbTcR8l3t7P63R63BQYE=";
 
   subPackages = [ "cmd/mic-relay" ];
 
