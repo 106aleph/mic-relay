@@ -25,6 +25,24 @@ mic-relay
 ```
 - PipeWire 環境では `pipewire-pulse` と `pipewire-bin`（`pw-loopback`）の導入を推奨します（`.deb` の `Recommends` に記載済み）。
 
+### NixOS
+Flake としてビルド・導入できます（nixpkgs の Go が `go.mod` の要求バージョン以上である必要があります）。
+```bash
+nix run github:106aleph/mic-relay          # 試用
+nix develop                                # 開発シェル
+```
+NixOS モジュール（PipeWire / PulseAudio 互換の有効化とファイアウォール開放を行います）:
+```nix
+{
+  inputs.mic-relay.url = "github:106aleph/mic-relay";
+  # ...
+  imports = [ inputs.mic-relay.nixosModules.default ];
+  programs.mic-relay = { enable = true; openFirewall = true; };
+}
+```
+- 実行時ライブラリ（libpulse / GL / X11 / Wayland）・`pw-loopback`・`tailscale`・日本語フォント（IPAGothic、`MIC_RELAY_FONT` で上書き可）はラッパーで自動設定されます。
+- 初回ビルド時は `nix/package.nix` の `vendorHash` を、エラーに表示される値へ置き換えてください。
+
 ### Windows
 1. [VB-Cable (VB-Audio Virtual Cable)](https://vb-audio.com/Cable/) をインストールします。
 2. `mic-relay.exe` を起動し、初回起動時の Windows ファイアウォール確認で「プライベートネットワーク」を許可します（UDP `48100` / `48101`）。

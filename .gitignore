@@ -20,3 +20,7 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# Nix
+result
+result-*
